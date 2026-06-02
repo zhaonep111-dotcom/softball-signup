@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>南娱快乐慢投垒球邀请赛 · 报名</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f5f5f5; color: #333; }
+
+    .container { max-width: 640px; margin: 0 auto; padding: 0 0 60px; }
+
+    /* 顶部Banner */
+    .banner { background: linear-gradient(135deg, #1a5c2a 0%, #2e7d32 50%, #43a047 100%); color: #fff; padding: 40px 24px 32px; text-align: center; }
+    .banner .tag { display: inline-block; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4); border-radius: 20px; padding: 4px 16px; font-size: 12px; margin-bottom: 12px; letter-spacing: 2px; }
+    .banner h1 { font-size: 26px; font-weight: 700; line-height: 1.4; margin-bottom: 8px; }
+    .banner .subtitle { font-size: 14px; opacity: 0.85; }
+    .banner .date-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.15); border-radius: 8px; padding: 8px 20px; margin-top: 16px; font-size: 15px; }
+
+    /* 卡片通用 */
+    .card { background: #fff; border-radius: 16px; margin: 16px 16px 0; padding: 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+    .card-title { font-size: 16px; font-weight: 600; color: #1a5c2a; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid #e8f5e9; display: flex; align-items: center; gap: 8px; }
+    .card-title .icon { font-size: 20px; }
+
+    /* 活动信息 */
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .info-item { background: #f8faf6; border-radius: 10px; padding: 12px; }
+    .info-item .label { font-size: 12px; color: #888; margin-bottom: 4px; }
+    .info-item .value { font-size: 15px; font-weight: 600; color: #333; }
+
+    /* 费用表格 */
+    .fee-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .fee-table th { background: #e8f5e9; color: #1a5c2a; padding: 10px 8px; text-align: center; font-weight: 600; font-size: 13px; }
+    .fee-table th:first-child { border-radius: 8px 0 0 0; text-align: left; }
+    .fee-table th:last-child { border-radius: 0 8px 0 0; }
+    .fee-table td { padding: 9px 8px; text-align: center; border-bottom: 1px solid #f0f0f0; }
+    .fee-table td:first-child { text-align: left; font-weight: 500; }
+    .fee-table tr:last-child td { border-bottom: none; }
+    .fee-table .highlight { color: #e53935; font-weight: 700; }
+    .fee-table .sub { font-size: 12px; color: #888; }
+
+    /* 报名表单说明 */
+    .form-note { background: #fff; border-radius: 16px; margin: 16px 16px 0; padding: 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+    .form-steps { list-style: none; }
+    .form-steps li { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f0f0f0; font-size: 15px; line-height: 1.5; }
+    .form-steps li:last-child { border-bottom: none; }
+    .step-num { flex-shrink: 0; width: 28px; height: 28px; background: #e8f5e9; color: #1a5c2a; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+    .step-text strong { color: #1a5c2a; }
+
+    /* 按钮 */
+    .btn-wrap { padding: 20px 16px 0; }
+    .btn { display: block; width: 100%; background: linear-gradient(135deg, #2e7d32, #43a047); color: #fff; border: none; border-radius: 14px; padding: 16px; font-size: 17px; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; box-shadow: 0 4px 16px rgba(46,125,50,0.35); transition: all 0.2s; }
+    .btn:active { transform: scale(0.98); box-shadow: 0 2px 8px rgba(46,125,50,0.3); }
+    .btn-secondary { background: #fff; color: #2e7d32; border: 2px solid #2e7d32; box-shadow: none; margin-top: 10px; font-size: 15px; padding: 14px; }
+
+    .btn small { display: block; font-size: 12px; font-weight: 400; opacity: 0.8; margin-top: 2px; }
+
+    /* 注意事项 */
+    .notice { list-style: none; }
+    .notice li { padding: 8px 0; font-size: 14px; color: #666; line-height: 1.6; display: flex; gap: 8px; }
+    .notice li::before { content: "📌"; flex-shrink: 0; }
+
+    /* 联系卡片 */
+    .contact-card { background: linear-gradient(135deg, #e8f5e9, #f1f8e9); border-radius: 16px; margin: 16px 16px 0; padding: 20px; text-align: center; }
+    .contact-card .name { font-size: 18px; font-weight: 700; color: #1a5c2a; margin-bottom: 6px; }
+    .contact-card .phone { font-size: 22px; font-weight: 700; color: #2e7d32; letter-spacing: 2px; }
+    .contact-card .desc { font-size: 13px; color: #777; margin-top: 6px; }
+
+    /* 底部 */
+    .footer { text-align: center; padding: 24px 16px; font-size: 12px; color: #bbb; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Banner -->
+  <div class="banner">
+    <div class="tag">⚾ 2026 赛事报名</div>
+    <h1>南娱快乐慢投垒球邀请赛</h1>
+    <div class="subtitle">南戴河国际娱乐中心 · 秦皇岛瀚林体育文化发展有限公司</div>
+    <div class="date-badge">📅 2026年6月19日 - 6月21日</div>
+  </div>
+
+  <!-- 活动信息 -->
+  <div class="card">
+    <div class="card-title"><span class="icon">📋</span> 活动信息</div>
+    <div class="info-grid">
+      <div class="info-item">
+        <div class="label">📅 活动日期</div>
+        <div class="value">6月19日 - 6月21日</div>
+      </div>
+      <div class="info-item">
+        <div class="label">📍 活动地点</div>
+        <div class="value">南戴河国际娱乐中心</div>
+      </div>
+      <div class="info-item">
+        <div class="label">🏨 住宿安排</div>
+        <div class="value">园区内 / 园区外</div>
+      </div>
+      <div class="info-item">
+        <div class="label">⏰ 报名截止</div>
+        <div class="value">6月16日</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 报名费用 -->
+  <div class="card">
+    <div class="card-title"><span class="icon">💰</span> 报名费用</div>
+    <table class="fee-table">
+      <thead>
+        <tr>
+          <th>报名方式</th>
+          <th>天数</th>
+          <th>园区内</th>
+          <th>园区外</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>🏠 家庭</td>
+          <td>三天两晚<br><span class="sub">6.19-21</span></td>
+          <td class="highlight">¥2000</td>
+          <td class="highlight">¥1600</td>
+        </tr>
+        <tr>
+          <td>🏠 家庭</td>
+          <td>两天一晚</td>
+          <td class="highlight">¥1600</td>
+          <td class="highlight">¥1200</td>
+        </tr>
+        <tr>
+          <td>👤 个人</td>
+          <td>三天两晚<br><span class="sub">6.19-21</span></td>
+          <td class="highlight">¥1000</td>
+          <td class="highlight">¥800</td>
+        </tr>
+        <tr>
+          <td>👤 个人</td>
+          <td>两天一晚</td>
+          <td class="highlight">¥800</td>
+          <td class="highlight">¥600</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 报名流程 -->
+  <div class="card">
+    <div class="card-title"><span class="icon">📝</span> 报名流程</div>
+    <ol class="form-steps">
+      <li>
+        <span class="step-num">1</span>
+        <span class="step-text">填写报名信息表单<br><strong>（姓名 / 性别 / 身份证 / 球队 / 报名方式等）</strong></span>
+      </li>
+      <li>
+        <span class="step-num">2</span>
+        <span class="step-text">确认报名费用后<br><strong>联系负责人转账缴费</strong></span>
+      </li>
+      <li>
+        <span class="step-num">3</span>
+        <span class="step-text">缴费成功后<br><strong>负责人确认报名</strong></span>
+      </li>
+    </ol>
+  </div>
+
+  <!-- 报名表单按钮 -->
+  <div class="btn-wrap">
+    <a href="https://wj.qq.com/s2/26883225/f355/" class="btn" id="registerBtn">
+      📋 立即填写报名信息
+      <small>点击跳转至报名表单</small>
+    </a>
+    <a href="javascript:void(0)" class="btn btn-secondary" id="copyBtn" onclick="copyLink()">
+      📋 复制表单链接
+      <small>发送给队友或朋友圈</small>
+    </a>
+  </div>
+
+  <!-- 注意事项 -->
+  <div class="card">
+    <div class="card-title"><span class="icon">⚠️</span> 注意事项</div>
+    <ul class="notice">
+      
+      <li>园区内住宿数量有限，先报先得</li>
+      <li>家庭报名请在表单中填写所有家庭成员信息</li>
+      <li>缴费后请保存转账凭证</li>
+      <li>报名成功后将收到入群邀请，请留意</li>
+    </ul>
+  </div>
+
+  <!-- 联系信息 -->
+  <div class="contact-card">
+    <div class="name">📞 联系负责人</div>
+    <div class="phone">赵璋 · 13910250751</div>
+    <div class="desc">微信同号 · 转账请备注"球队+姓名"</div>
+  </div>
+
+  <div class="footer">
+    © 2026 南戴河国际娱乐中心 · 秦皇岛瀚林体育文化发展有限公司
+  </div>
+</div>
+
+<script>
+  // 显示链接已复制提示
+  function copyLink() {
+    const btn = document.getElementById('copyBtn');
+    navigator.clipboard.writeText('https://wj.qq.com/s2/26883225/f355/').then(() => {
+      btn.innerHTML = '✅ 链接已复制！<small>请转发给队友</small>';
+      setTimeout(() => {
+        btn.innerHTML = '📋 复制表单链接<small>发送给队友或朋友圈</small>';
+      }, 2500);
+    });
+  }
+</script>
+
+</body>
+</html>
